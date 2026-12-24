@@ -4,9 +4,8 @@ from pyspark.sql import Window
 from pyspark.sql import functions as F
 from pyspark.sql.types import DoubleType, LongType, StringType, StructField, StructType
 
-
-class BolsaStreamingModel:
-    """Modelo de datos y lógica de negocio para el flujo bursátil."""
+class BolsaModel:
+    # Modelo de datos y lógica de negocio para el flujo bursátil.
 
     ESQUEMA_JSON = StructType([
         StructField("ticker", StringType(), True),
@@ -28,7 +27,7 @@ class BolsaStreamingModel:
         # para no perder bloques tras ssc.stop()
         self.registros_consolidados = []
 
-    # --- Ej1: Enriquecimiento (EUR/USD y tiempo) ---
+    # Ej1: Enriquecimiento (EUR/USD y tiempo)
     @staticmethod
     def obtener_eur_usd():
         try:
@@ -36,7 +35,7 @@ class BolsaStreamingModel:
             valor = ticker.fast_info["last_price"]
             return float(valor) if valor is not None else None
         except Exception as exc:
-            print(f"[Aviso Modelo] No se pudo obtener EUR/USD: {exc}")
+            print(f"No se pudo obtener EUR/USD: {exc}")
             return None
 
     @staticmethod
@@ -44,10 +43,10 @@ class BolsaStreamingModel:
         ahora = datetime.now()
         fecha = ahora.strftime("%Y-%m-%d")
         hora = ahora.strftime("%H:%M:%S")
-        dia_semana = int(ahora.weekday())  # 0=lunes ... 6=domingo
+        dia_semana = int(ahora.weekday())  # 0=lunes a 6=domingo
         return fecha, hora, dia_semana
 
-    # --- Ej3: Parseo, enriquecimiento y consolidación ---
+    # Ej3: Parseo, enriquecimiento y consolidacion 
     def procesar_micro_lote(self, spark, rdd):
         df_lote = spark.read.schema(self.ESQUEMA_JSON).json(rdd)
         fecha, hora, dia_semana = self.obtener_timestamp()
@@ -70,7 +69,7 @@ class BolsaStreamingModel:
             return spark.createDataFrame([], schema=self.ESQUEMA_ENRIQUECIDO)
         return spark.createDataFrame(self.registros_consolidados, schema=self.ESQUEMA_ENRIQUECIDO)
 
-    # --- Ej5 (opcional): Limpieza y validación ---
+    # Ej5 (opcional): Limpieza y validación
     @staticmethod
     def limpiar_y_validar(df):
         return (
@@ -84,7 +83,7 @@ class BolsaStreamingModel:
             .dropDuplicates(["ticker", "fecha", "hora", "price", "high", "low", "volume"])
         )
 
-    # --- Ej4 (opcional): Valores de sesión (OHLCV) ---
+    # Ej4: Valores de sesión 
     @staticmethod
     def calcular_sesion(df):
         df_valido = df.filter(F.col("price").isNotNull())

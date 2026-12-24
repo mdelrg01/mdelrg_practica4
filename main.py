@@ -4,20 +4,20 @@ import sys
 os.environ["PYSPARK_PYTHON"] = sys.executable
 os.environ["PYSPARK_DRIVER_PYTHON"] = sys.executable
 
-from src.controller import BolsaStreamingController
-from src.model import BolsaStreamingModel
-from src.vista import BolsaStreamingView
+from src.controller import BolsaController
+from src.model import BolsaModel
+from src.vista import BolsaView
 
 
 def main():
-    modelo = BolsaStreamingModel()
-    vista = BolsaStreamingView()
+    modelo = BolsaModel()
+    vista = BolsaView()
 
     vista.seccion("EJERCICIO 1")
     print("EUR/USD inicial:", modelo.obtener_eur_usd())
     print("Timestamp inicial:", modelo.obtener_timestamp())
 
-    controlador = BolsaStreamingController(
+    controlador = BolsaController(
         modelo=modelo,
         vista=vista,
         host="localhost",
@@ -26,7 +26,7 @@ def main():
         umbral_vacios=3,
     )
 
-    controlador.ejecutar_todo_en_uno(incluir_ej4=True, incluir_ej5=True)
+    controlador.ejecutar_todo_todito(incluir_ej4=True, incluir_ej5=True)
 
 
 if __name__ == "__main__":

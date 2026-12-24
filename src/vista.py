@@ -1,9 +1,9 @@
-class BolsaStreamingView:
-    """Vista encargada de la salida por consola."""
+class BolsaView:
+    # VIsta para mostrar la informacion de los ejercicios.
 
     @staticmethod
     def seccion(titulo):
-        print(f"\n=== {titulo} ===")
+        print(f"\n---- {titulo} ----")
 
     @staticmethod
     def mostrar_dstream_crudo(dstream, num_elementos=10):
@@ -19,19 +19,19 @@ class BolsaStreamingView:
 
     @staticmethod
     def mostrar_resumen_final(df_final, df_limpio=None, df_sesion=None):
-        print("\n=== RESUMEN CONSOLIDADO (EJERCICIO 3) ===")
+        print("\n---- RESUMEN CONSOLIDADO (EJERCICIO 3) ----")
         print(f"Total registros consolidados: {df_final.count()}")
         df_final.show(20, truncate=False)
 
         if df_limpio is not None:
-            print("\n=== EJERCICIO 5 - LIMPIEZA Y VALIDACION ===")
-            print(f"Total registros válidos tras limpieza: {df_limpio.count()}")
+            print("\n---- EJERCICIO 5 ----")
+            print(f"Total registros validos tras limpieza: {df_limpio.count()}")
             df_limpio.show(20, truncate=False)
 
         if df_sesion is not None:
-            print("\n=== EJERCICIO 4 - VALORES DE SESION ===")
+            print("\n---- EJERCICIO 4 ----")
             df_sesion.show(truncate=False)
 
     @staticmethod
     def mensaje_cierre():
-        print("\nFlujo detenido de forma ordenada por inactividad.")
+        print("\nFlujo detenido de forma ordenada.")
